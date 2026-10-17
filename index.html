@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="FocusBoard: a simple, accessible task manager built with vanilla JavaScript."
+    />
+    <title>FocusBoard</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%234f46e5'/%3E%3Cpath d='M28 52l16 16 28-34' fill='none' stroke='white' stroke-width='10' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+    <script src="js/app.js" defer></script>
+  </head>
+  <body>
+    <div class="app">
+      <header class="app__header">
+        <h1>FocusBoard</h1>
+        <button type="button" class="btn btn--ghost" id="theme-toggle">
+          Dark mode
+        </button>
+      </header>
+
+      <main class="card">
+        <!-- Add task -->
+        <form class="task-form" id="task-form" novalidate>
+          <div class="task-form__row">
+            <label for="task-text" class="visually-hidden">New task</label>
+            <input
+              id="task-text"
+              type="text"
+              placeholder="What do you need to do?"
+              maxlength="120"
+              autocomplete="off"
+            />
+
+            <label for="task-priority" class="visually-hidden">Priority</label>
+            <select id="task-priority">
+              <option value="low">Low</option>
+              <option value="medium" selected>Medium</option>
+              <option value="high">High</option>
+            </select>
+
+            <button type="submit" class="btn btn--primary">Add</button>
+          </div>
+          <p class="form-error" id="task-error" role="alert" hidden></p>
+        </form>
+
+        <!-- Progress -->
+        <section class="stats" aria-label="Progress">
+          <p>
+            <strong id="stats-done">0</strong> of
+            <strong id="stats-total">0</strong> tasks completed
+          </p>
+          <div
+            class="progress"
+            id="progress"
+            role="progressbar"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="0"
+            aria-label="Completion progress"
+          >
+            <div class="progress__bar" id="progress-bar"></div>
+          </div>
+        </section>
+
+        <!-- Filters -->
+        <div class="filter-bar">
+          <div class="filter-bar__buttons" role="group" aria-label="Filter tasks">
+            <button type="button" class="chip" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" class="chip" data-filter="active" aria-pressed="false">Active</button>
+            <button type="button" class="chip" data-filter="done" aria-pressed="false">Done</button>
+          </div>
+
+          <label for="search" class="visually-hidden">Search tasks</label>
+          <input id="search" type="search" placeholder="Search..." />
+        </div>
+
+        <!-- Task list (filled by JavaScript) -->
+        <ul class="task-list" id="task-list"></ul>
+        <p class="empty" id="empty-message" hidden></p>
+
+        <button type="button" class="btn btn--ghost clear" id="clear-completed" hidden>
+          Clear completed
+        </button>
+      </main>
+
+      <footer class="app__footer">Built with JavaScript, HTML5 &amp; CSS3</footer>
+    </div>
+
+    <!-- Blueprint for each task; JavaScript clones it for every task -->
+    <template id="task-template">
+      <li class="task">
+        <input type="checkbox" class="task__check" />
+        <span class="task__text"></span>
+        <span class="badge"></span>
+        <div class="task__actions">
+          <button type="button" class="btn btn--ghost" data-action="edit">Edit</button>
+          <button type="button" class="btn btn--ghost btn--danger" data-action="delete">Delete</button>
+        </div>
+      </li>
+    </template>
+  </body>
+</html>
