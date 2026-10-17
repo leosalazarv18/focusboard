@@ -2,6 +2,10 @@
 
 A clean, accessible task manager built with **plain JavaScript (ES6+)**, **HTML5** and **CSS3**. No frameworks, no build tools, no dependencies. I built it to practice DOM manipulation, event handling and responsive styling from scratch.
 
+**Live demo:** https://leonardosv18.github.io/focusboard/
+
+![FocusBoard screenshot](./screenshot.png)
+
 ## Features
 
 - Add, edit, complete and delete tasks
